@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Web Application - Mistral AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Header Section -->
+            <h1 class="title">🧾 Invoice Scanner</h1>
+            <p class="subtitle">Upload an invoice (PDF or Image) to extract complete text using Mistral AI</p>
+
+            <!-- File Upload Section -->
+            <div class="upload-section">
+                <label for="fileInput" class="file-label">
+                    <span class="file-icon">📄</span>
+                    <span id="fileName">Choose invoice file (PDF, JPG, PNG)</span>
+                </label>
+                <input 
+                    type="file" 
+                    id="fileInput" 
+                    accept=".pdf,.jpg,.jpeg,.png" 
+                    style="display: none;"
+                >
+            </div>
+
+            <!-- Scan Button -->
+            <button id="extractBtn" class="extract-btn">
+                <span id="btnText">Scan Invoice</span>
+            </button>
+
+            <!-- Loading Indicator -->
+            <div id="loader" class="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Scanning invoice... Please wait</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMsg" class="error-msg" style="display: none;"></div>
+
+            <!-- Output Section -->
+            <div id="outputSection" class="output-section" style="display: none;">
+                <h3 class="output-title">📋 Complete Invoice Text</h3>
+                <textarea id="outputText" class="output-textarea" readonly></textarea>
+                <button id="copyBtn" class="copy-btn">📋 Copy Text</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Powered by <strong>Mistral AI OCR</strong> 🚀</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
